@@ -1,32 +1,51 @@
 ---
 name: design-grill
-description: Clarifies requirements and challenges designs before implementation. Use for brainstorming, unclear scope, consequential engineering choices, or requested grilling.
+description: Clarify requirements and scope, brainstorm, or challenge a design or plan. Use for consequential decisions and explicit grilling requests.
 ---
 
 # Design Grill
 
-Establish the goal, motivation, and success/failure criteria. Inspect relevant code and prior decisions before asking for retrievable facts; investigate contradictions with proposed behavior. For material architecture decisions, read [architecture](references/architecture.md).
+Establish the goal, motivation, and criteria for success or failure. **Look up facts before asking the user.**
 
-## Resolve decisions before implementation
+- Check the proposal against existing code and prior decisions. Investigate contradictions.
+- Clarify ambiguous terms using the project's vocabulary.
+- Read [architecture](references/architecture.md) for material decisions about interfaces, boundaries, or structure.
+- Challenge key assumptions with concrete scenarios, failure cases, and alternatives.
 
-Challenge consequential assumptions using concrete scenarios, failure cases, and alternatives. Clarify overloaded domain terms in project vocabulary. Distinguish user-owned, delegated, and routine implementation choices; label consequential assumptions as your own.
+## Resolve open decisions
 
-Resolve currently answerable material user decisions **one topic at a time**, with dependent follow-ups, before implementing that scope. Recommend an option and explain its meaningful tradeoff; prefer the host's choice selector when suitable. Finish answerable questions consecutively; investigation may continue between them. New material decisions discovered during implementation pause that scope and follow the same protocol.
+Make routine and delegated choices independently. Label consequential assumptions as your own.
 
-Respect settled decisions and limit questions to current scope, not hypothetical future branches. For choices left to you, use suitable defaults and disclose consequential assumptions.
+**Ask one question at a time by default.** Group only simple, independent questions that require little deliberation.
 
-Use diagrams or mockups when they materially help the decision. If a bounded experiment can resolve what discussion cannot, use [prototype](../prototype/SKILL.md) and bring its evidence back.
+- Respect settled decisions. Ask only about choices that affect the current task, starting with prerequisites.
+- For each decision, explain what the answer changes, recommend an option, and state the main tradeoff. Prefer the host's choice selector when suitable.
+- Wait for answers before asking more questions. Drop questions they rule out and follow up on decisions they unlock.
+- Use a diagram or mockup when it clarifies a choice.
+- Use [prototype](../prototype/SKILL.md) when a bounded experiment can settle what discussion cannot. Bring the evidence back.
+- If a new decision needs user input during implementation, pause only the affected work and repeat the process.
 
 ## Finish the design
 
-Finish when material choices are settled and a builder can proceed; leave routine implementation choices to the builder.
+**Before implementation, settle all material decisions the user can make now.**
 
-After discussing several material design decisions, present one short bulleted summary of agreed scope, decisions, and consequential assumptions for confirmation before implementation. Reuse an approved summary.
+- The design is ready when the implementer knows what to build and only routine or delegated choices remain.
+- After discussing several material design decisions, have the user confirm a brief summary before implementation. Reuse an approved summary if it still applies.
+  - Cover the agreed scope, choices, and key assumptions in a few bullets.
+  - For substantial designs, close the summary with a recommendation to plan or proceed directly unless already decided.
 
-Designs and implementation plans are independently optional. When durable contracts, costly-to-reverse choices, or handoff justify a design document, save it to `docs/pragma/designs/YYYY-MM-DD-<topic>.md` (use the creation date and keep the filename on updates). Capture intent, constraints, agreed behavior, testing boundaries, exclusions, and useful builder-owned choices.
+## Documentation and planning
 
-After substantial design, include a recommendation for planning or direct execution in the closing summary, unless already chosen. Read [planning](references/planning.md) when a plan adds value; before larger execution where delegation is viable and could materially help, read [delegating](../delegating/SKILL.md) to settle the method.
+Design documents and implementation plans are independently optional.
+
+- Write a design document when long-lived contracts, hard-to-reverse decisions, or a handoff justify it.
+  - Capture intent, constraints, agreed behavior, test boundaries, exclusions, and choices left to the implementer.
+  - Save it to `docs/pragma/designs/YYYY-MM-DD-<topic>.md`. Use the creation date and keep the filename on updates.
+- Read [planning](references/planning.md) when dependencies, migrations, uncertain scope, or a handoff warrant a plan.
+- Read [delegating](../delegating/SKILL.md) when delegation is available and could materially help.
 
 ## Questions for someone else
 
-For missing knowledge owned elsewhere, establish the recipient and needed facts or decision. Ask the user only for context they can supply. Draft a few prioritized, self-contained questions that unblock the decision; allow partial or uncertain answers. Present the questions in conversation. Drafting does not authorize contacting the recipient.
+- Identify who can supply the missing facts or make the decision. Ask the user only for context they can provide.
+- Draft a few self-contained questions that unblock the decision. Present them in chat, most important first. Allow partial or uncertain answers.
+- Drafting does not authorize contacting the recipient.

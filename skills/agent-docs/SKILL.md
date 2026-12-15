@@ -1,16 +1,38 @@
 ---
 name: agent-docs
-description: Authors or revises skills, AGENTS.md, and related agent guidance using current target-format rules. Use for instruction design, scope, activation, and supporting references.
+description: Write, revise, or audit skills, AGENTS.md, and related agent guidance.
 ---
 
 # Agent Docs
 
-Before authoring, check current official format and host guidance; reuse sufficiently current guidance fetched in the session. Distinguish format requirements, writing recommendations, and host-specific behavior.
+**Focus on instructions that change the agent's decisions.**
 
-Choose the appropriate home: persistent instructions at the relevant scope, a reusable skill, or a reference loaded only when needed. Inspect existing instructions and authoritative configuration before adding another copy. Keep readily discoverable current values in their source; capture the non-obvious convention or gotcha instead.
+- Check instructions and configuration for conflicts, duplication, and outdated guidance.
+- Check current specifications and official guidance when format or host behavior matters. Reuse findings that still apply.
+- Distinguish requirements, recommendations, and host-specific behavior across versions and configurations.
+- Writing or revising guidance does not authorize installation, publication, or unrelated changes.
 
-Write precise discovery/read conditions and concrete instructions that change the agent's decisions. Match procedural detail to risk; prescribe fixed sequences only when deviation would cause a concrete problem. Describe the intended behavior directly; include a restriction only when it independently protects a contract, scope, or explicit preference. Put shared essentials in the body, conditional detail behind explicit pointers, and the trigger early in the description. Remove repetition and model-common exposition without weakening user preferences or important safeguards. Add supporting resources only when their concrete use justifies them.
+## Organize the guidance
 
-Validate relevant structure/metadata, scope, and reference resolution. For consequential instruction changes, consider realistic positive and near-miss activation/behavior checks; syntax alone does not demonstrate useful behavior. Match validation depth to the change and respect an agreed review/evaluation sequence.
+- Document non-obvious conventions and pitfalls. Leave readily discoverable values at their source.
+- Keep persistent rules at the narrowest applicable scope. Use skills for recurring tasks.
+- Keep essentials in the skill body. Link directly to conditional details and explain when to read them.
+- Add supporting resources only for concrete needs.
 
-Authoring a document does not authorize installing it, modifying unrelated instructions/configuration, or publishing it. Preserve the user's requested language and format for the artifact.
+## Write the instructions
+
+- State what the agent should do, which constraints apply, and what counts as success.
+- Explain the rationale when it helps the agent handle unfamiliar cases.
+- Reserve prohibitions for concrete risks, contract requirements, scope limits, or explicit preferences.
+- Match procedural detail to risk. Prescribe a sequence only when order matters.
+- Prefer self-explanatory skill names. Lead descriptions with the task and trigger. Clarify boundaries where skills overlap.
+- Omit repetition, generic advice, and what the agent already knows or does by default. Preserve user preferences and safeguards.
+
+## Verify the guidance
+
+Scale verification to risk.
+
+- Validate structure and metadata. Resolve links as the host would.
+- For scope changes, verify where instructions apply and which take precedence. Vary the working directory when relevant.
+- For activation changes, verify the intended invocation mode. When automatic selection is enabled, test realistic matches and near misses.
+- For consequential changes, **verify that the agent follows the loaded instructions.**

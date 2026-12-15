@@ -1,22 +1,28 @@
 ---
 name: pr-tickets
-description: Drafts or revises concise PR/MR and Jira ticket titles and descriptions. Use for copy-ready change or issue text.
+description: Draft or revise copy-ready titles and descriptions for PRs, MRs, and Jira tickets.
 ---
 
 # PRs and Tickets
 
-Write a concrete title and the shortest useful description for a reader outside the conversation. Preserve useful identifiers and established terminology. Respect applicable templates and requested length. On revision, return complete copy-ready text and align the title/body with the final scope.
+Write for readers who haven't seen the conversation. Use a specific title and the shortest useful description. **One or two short sentences often suffice for a ticket or small change.**
 
-## PR / MR
+- Ask only when missing information materially affects accuracy. Use [design-grill](../design-grill/SKILL.md) for consequential or interdependent decisions.
+- Preserve relevant identifiers and established terminology. Respect the requested length and any applicable template.
+- Omit discussion history and discarded approaches.
+- Match the title and description to the final scope. Return only the requested text, in full and ready to paste.
+- Drafting alone does not authorize publication, tracker updates, task decomposition, or code changes.
 
-Lead with the concrete problem and resulting behavior. Describe the final implementation; omit conversational history, abandoned approaches, and dry file inventories. Include actual validation and material risks when useful, reusing available evidence rather than running checks solely to fill a section. A small change can need only one or two sentences plus relevant validation.
+## PRs and MRs
 
-Use a before/after example or a small visual when it explains the change more clearly than prose.
+- Describe the final change, starting with the problem and resulting behavior.
+- Include implementation details only when they help reviewers. Avoid file-by-file summaries.
+- Use a before-and-after example or a small visual when clearer than prose.
+- Highlight material risks.
+- Include existing verification results when useful. Do not run checks solely to fill a section.
 
-## Jira / ticket
+## Jira tickets
 
-Prefer brevity. **A title and one or two short sentences can be the complete ticket.** Scope, acceptance criteria, reproduction steps, expected/actual sections, and other headings are optional: include them only when requested or materially useful within the desired length.
-
-Ask only for missing facts that materially affect correctness; if several decisions are needed, read and apply the consecutive discussion protocol in [design-grill](../design-grill/SKILL.md).
-
-Drafting does not itself authorize publication, tracker changes, task decomposition, or code edits. Proceed with separately requested actions within their existing authorization.
+- Describe the problem or need, its impact, and the desired outcome when known.
+- Distinguish suspected causes from confirmed facts and proposed solutions from requirements.
+- Include acceptance criteria, reproduction steps, or other sections only when requested or materially useful.

@@ -2,52 +2,52 @@
 
 Agent skills for pragmatic developers who care about quality and are mildly allergic to busywork.
 
-Pragma helps your coding agent write quality code through automatically selected skills and a workflow designed to keep time and token overhead low. Planning, testing, and review scale with the task.
+Pragma helps Codex and Claude Code choose the simplest complete solution. Planning, testing, and review scale with the task to keep time and token overhead low.
 
-For Codex and Claude Code. Built on [Superpowers](https://github.com/obra/superpowers) and [Ponytail](https://github.com/DietrichGebert/ponytail), with a little inspiration from [Matt Pocock's skills](https://github.com/mattpocock/skills).
+Built on [Superpowers](https://github.com/obra/superpowers) and [Ponytail](https://github.com/DietrichGebert/ponytail), with a little inspiration from [Matt Pocock's skills](https://github.com/mattpocock/skills).
 
 ## Install
 
-Codex:
+Requires Bash (Git Bash on native Windows). No Node.js or build step.
+
+### Codex
 
 ```sh
-codex plugin marketplace add bbeny123/pragma
+codex plugin marketplace add ch1re/pragma
 codex plugin add pragma@pragma
 ```
 
-Claude Code:
+Open `/hooks` to review and trust the Pragma hook.
+
+### Claude Code
 
 ```sh
-claude plugin marketplace add bbeny123/pragma
+claude plugin marketplace add ch1re/pragma
 claude plugin install pragma@pragma
 ```
 
-Start a new session after installation. In Codex, open `/hooks` and review and trust the Pragma hook definition.
-
-Requires Bash (Git Bash on native Windows). No Node.js or build step.
-
 ## Use
 
-Describe the task as usual: "Fix this failing test", "Review these changes", or "Help me design this feature". Pragma selects relevant skills automatically; you can also request one by name.
+After installation, start a new session and describe your task as usual. Pragma selects relevant skills automatically, or you can request one by name.
 
-A `SessionStart` hook loads `using-pragma` on startup, clear, and compaction. Other skills and deeper references are read as needed. Your instructions and repository rules take precedence.
+A `SessionStart` hook loads `using-pragma`. Other skills and references load on demand. Your instructions and repository rules take precedence.
 
 ## Skills
 
 | Skill | Purpose |
 | --- | --- |
-| [using-pragma](skills/using-pragma/SKILL.md) | Select and apply relevant guidance. |
-| [ponytail](skills/ponytail/SKILL.md) | Choose the smallest clear, correct, and complete solution. |
-| [design-grill](skills/design-grill/SKILL.md) | Clarify requirements and challenge consequential design choices. |
-| [tests-first](skills/tests-first/SKILL.md) | Choose meaningful behavior tests and proportionate verification. |
-| [debugging](skills/debugging/SKILL.md) | Diagnose failures and regressions from evidence. |
-| [reviewing-code](skills/reviewing-code/SKILL.md) | Review changes, feedback, and explicitly requested repository audits. |
-| [delegating](skills/delegating/SKILL.md) | Choose execution strategy and coordinate subagents. |
-| [research](skills/research/SKILL.md) | Resolve factual uncertainty that affects an answer or decision. |
-| [prototype](skills/prototype/SKILL.md) | Run bounded experiments to settle material unknowns. |
-| [agent-docs](skills/agent-docs/SKILL.md) | Write skills, AGENTS.md, and supporting agent guidance. |
-| [session-notes](skills/session-notes/SKILL.md) | Preserve task state for continuation and handoff. |
-| [session-retro](skills/session-retro/SKILL.md) | Diagnose agent behavior, missed guidance, and wasted work. |
-| [pr-tickets](skills/pr-tickets/SKILL.md) | Draft concise PR/MR and ticket titles and descriptions. |
+| [using-pragma](skills/using-pragma/SKILL.md) | Select and apply relevant skills. |
+| [ponytail](skills/ponytail/SKILL.md) | Solve the whole problem with the least new code. |
+| [design-grill](skills/design-grill/SKILL.md) | Clarify requirements and challenge design decisions. |
+| [tests-first](skills/tests-first/SKILL.md) | Write meaningful tests and scale verification to risk. |
+| [debugging](skills/debugging/SKILL.md) | Trace failures and regressions to their root causes. |
+| [reviewing-code](skills/reviewing-code/SKILL.md) | Review changes, assess feedback, and audit repositories. |
+| [delegating](skills/delegating/SKILL.md) | Decide when to delegate and coordinate subagents. |
+| [research](skills/research/SKILL.md) | Answer questions using primary sources. |
+| [prototype](skills/prototype/SKILL.md) | Test assumptions with focused experiments. |
+| [agent-docs](skills/agent-docs/SKILL.md) | Write and audit skills, `AGENTS.md`, and related guidance. |
+| [session-notes](skills/session-notes/SKILL.md) | Preserve task state for handoff and resumption. |
+| [session-retro](skills/session-retro/SKILL.md) | Identify missed instructions, repeated work, and avoidable costs. |
+| [pr-tickets](skills/pr-tickets/SKILL.md) | Draft concise titles and descriptions for PRs, MRs, and Jira tickets. |
 
 MIT licensed. See [LICENSE](LICENSE) for terms and upstream attribution.

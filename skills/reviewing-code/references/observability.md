@@ -1,13 +1,43 @@
-# Trustworthy operational signals
+# Observability
 
-Read when instrumentation, metric or log interpretation, dashboards, or alerts materially affect the task.
+**Start with the operational question.** Check existing signals and add instrumentation only to fill a concrete gap.
 
-- Define the operational question and inspect existing equivalent signals. Add instrumentation for a concrete gap.
-- Trace what each signal counts or times and when: attempts versus outcomes, queue wait versus execution versus total latency. Count durable success only after the relevant commit. Check whether failed and cancelled operations are included in counts and latency measurements.
-- Estimate series count from label combinations, instances, and histogram buckets where applicable, along with data volume and runtime overhead. Use bounded labels and distributions suited to the question. Avoid unbounded metric labels such as request IDs or raw URLs.
-- Check units, time windows, and aggregation across instances. Handle counter resets per instance before aggregating rates. Calculate global percentiles from compatible aggregated distributions, not averaged per-instance percentiles. Choose averages, maxima, percentiles, or distributions to answer the operational question.
-- Base dashboards on emitted fields and series; alerts should identify conditions that warrant action. Automatic resolution alone does not make an alert a false positive; assess the condition, expected response, and noise.
-- Match verification to the claim: source and registry checks, exported data, and live queries establish different things. Valid dashboard JSON alone does not confirm data availability or query correctness.
-- Keep logs purposeful and traceable; avoid duplicate noise and secret values. Preserve existing audit and correlation requirements, following the project's logging conventions.
+- Trace what each signal measures and when it is recorded.
+- Consider data volume and runtime overhead under expected load.
+- Keep secrets out of telemetry.
 
-Reuse valid evidence and add checks only for a concrete gap, following [tests-first](../../tests-first/SKILL.md). Keep versions, endpoints, sampling settings, destinations, and metric catalogs in their authoritative sources.
+## Instrumentation
+
+- Distinguish attempts, including retries, from final outcomes.
+- Record durable success only after the relevant commit.
+- Distinguish queue time, execution time, and end-to-end latency.
+- Check whether counts and latency measurements include failures and cancellations.
+- Limit metric cardinality. Avoid unbounded label values such as request IDs and raw URLs.
+- When cardinality may be high, estimate the number of time series from label combinations, instances, and classic histogram buckets.
+- Match histogram bucket boundaries or resolution to the expected range and operational thresholds.
+- Keep logs purposeful and traceable. Avoid redundant entries.
+- Follow project logging conventions and preserve audit and correlation requirements.
+
+## Queries and interpretation
+
+- Build queries against fields and time series available in the target environment.
+- Match the statistic, units, time window, and grouping to the operational question.
+- Distinguish missing or stale data from zero.
+- Account for sampling, filtering, and routing when investigating missing signals.
+- Compute rates per counter series before aggregating so resets remain detectable.
+- For overall ratios, sum numerators and denominators separately over the same scope and time window before dividing.
+- Merge compatible distributions before calculating global percentiles. Do not average per-instance percentiles.
+- Check observation counts before drawing conclusions from ratios or percentiles.
+
+## Dashboards and alerts
+
+- Valid dashboard JSON alone cannot confirm data availability or query correctness.
+- Alert on conditions that warrant action. Assess impact, expected response, and noise.
+- Automatic resolution alone does not make an alert a false positive.
+
+## Verification
+
+**Match the evidence to the claim.**
+
+- Distinguish instrumentation in code, registered metrics, exported data, and live query results.
+- Reuse valid evidence and follow [tests-first](../../tests-first/SKILL.md) to close specific verification gaps.

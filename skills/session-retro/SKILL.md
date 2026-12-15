@@ -1,16 +1,32 @@
 ---
 name: session-retro
-description: Use for requested retrospectives or diagnosis of agent behavior, including repeated work, ignored decisions, missed skill activation, poor results, or unexplained cost and delay. Product/runtime diagnosis belongs to debugging.
+description: Review agent sessions for poor results, repeated work, ignored decisions, missed skill activation, and unexplained costs or delays.
 ---
 
 # Session Retro
 
-Identify the session/event and expected versus observed agent behavior from available context. Ask only for missing material scope.
+**Establish what happened before explaining why.**
 
-Read relevant rules, tool evidence, and bounded transcript regions. For locating or parsing session records, use [session history](references/session-history.md). Preserve exact source paths and event/record locations; the human's words, injected messages, tool results, parent dispatches, and compaction summaries are different evidence.
+- Default to the current session. Clarify only ambiguities that affect the diagnosis.
+- Read [session history](references/session-history.md) when locating or interpreting session records.
+- Compare expected and actual behavior at key decision points.
 
-Establish what happened before explaining why. Separate verified events, causal hypotheses, and unknowns. Check whether a rule, tool, or skill was available and actually applied; a skill mention alone does not establish compliance. Distinguish captured historical rules and environment evidence from current observations; current files or versions do not prove what was present in the investigated session. Quantify repeated work, tokens, cost, and time only when the records and counter semantics support it, disclosing coverage limits.
+## Assess the evidence
 
-Recommend the smallest evidence-backed improvement using existing mechanisms: navigation/context pointers, missed or broken checks, conflicting instructions, skill discovery, expensive tool use, or missing information access. Match its scope to the demonstrated problem.
+- Reconstruct decisions from recorded instructions, tool calls, and results. Current files, settings, and versions alone cannot establish past conditions.
+- Verify which instructions and tools were available and actually used.
+- Check whether relevant skills were available and loaded. Judge adherence by the agent's actions.
+- Look for missing context, conflicting instructions, and inefficient tool use.
+- Distinguish navigation problems from access limitations.
+- Verify whether relevant checks covered the issue, ran, and worked as intended.
+- Quantify repeated work, token usage, cost, and time only when supported by the records. Label estimates and disclose measurement limits.
+- Distinguish verified events, causal hypotheses, and unknowns. Explain how evidence gaps limit conclusions.
 
-Report prioritized findings in conversation by default, with evidence, consequence, and a narrow recommendation. A durable report under `docs/pragma/`, cross-session comparison, export, instruction/configuration edits, or publication follows actual requested authorization. Recommendations do not themselves authorize implementing them.
+## Report findings
+
+- Prioritize findings by impact. Cite the relevant events and explain their consequences.
+- Recommend the smallest change that addresses the finding. Prefer improving existing tools, checks, or instructions.
+- Say when no change is warranted.
+- Omit secrets and unrelated personal data.
+- Report in chat by default. Save requested reports under `docs/pragma/`.
+- Compare sessions, export data, publish findings, or implement recommendations only when authorized.

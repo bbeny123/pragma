@@ -1,16 +1,36 @@
 ---
 name: prototype
-description: Runs a bounded experiment when existing evidence cannot settle a material design, feasibility, or runtime question cheaply. Use for prototypes, spikes, and proof-of-concept work.
+description: Build requested prototypes, spikes, or proofs of concept. Run bounded experiments to resolve material questions about design, feasibility, or runtime behavior.
 ---
 
 # Prototype
 
-Define the question, an observable criterion for an answer, and a practical time or resource limit. Reuse cheaper existing evidence first. Build the smallest probe, demo, or measurement that can settle the uncertainty, including real dependencies and conditions that matter to the conclusion. Use assertions or tests when they make the result trustworthy.
+**Define the question and what you need to observe to answer it.**
 
-Keep it easy to run and inspect; expose the relevant state or output. Avoid polish, speculative flexibility, and production hardening unrelated to the question. Persistence, network calls, or realistic load belong in the experiment when they are what it must establish.
+- Reuse existing evidence. Experiment only when requested or to resolve remaining uncertainty.
+- Use [design-grill](../design-grill/SKILL.md) for open decisions that materially affect the experiment.
+- Set a practical time or resource limit for exploratory work.
 
-Finish currently answerable user decisions through [design-grill](../design-grill/SKILL.md) before implementation. If a blocked decision needs experimental evidence, limit the experiment to obtaining that evidence and resume the decision discussion before implementing the agreed feature.
+## Build and run
 
-Keep one-off experimental artifacts outside production code by default. Use project infrastructure temporarily when necessary, with clear ownership and purpose. Stop when the question is answered or the limit is reached. Report the conclusion, conditions, and material limits, including an inconclusive outcome; startup alone does not establish the hypothesis.
+- Build the smallest demo, probe, or benchmark that can answer the question. Skip unrelated polish and production hardening.
+- Keep prototypes separate from production code by default. Make temporary changes and resources easy to identify and remove.
+- Match the conditions that affect the result. Use real dependencies, persistence, network calls, or realistic load as needed.
+- Compare alternatives under equivalent conditions.
+- Make the prototype easy to run. Expose relevant state, outputs, or measurements.
 
-Before handoff, remove one-off agent-owned files, routes, instrumentation, and resources from completed experiments; retain conclusions and necessary evidence. Keep useful repeatable checks as maintained tests/benchmarks. Preserve and identify artifacts needed for active experiments; preserve user-owned artifacts and do not silently promote prototypes to production.
+## Evaluate the results
+
+- Verify the behavior under investigation. Use assertions or tests when they strengthen the evidence.
+- Stop exploring once you have an answer or reach the limit.
+- Report observations, conditions, and conclusions. Flag material limitations and inconclusive results.
+- Apply the findings to open design decisions before implementation.
+
+## Cleanup and handoff
+
+- Preserve user work and the evidence needed to support your findings.
+- For unfinished experiments, retain the necessary artifacts and explain how to resume.
+- Keep repeatable checks as tests or benchmarks only when they justify ongoing maintenance.
+- Remove your temporary changes and resources when they are no longer needed.
+- When delivering a prototype, **verify that it still works after cleanup** and explain how to try it.
+- Promoting a prototype to production requires a separate decision.

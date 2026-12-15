@@ -1,24 +1,25 @@
 ---
 name: using-pragma
-description: Use at conversation start, after compaction, or when starting an assigned task to select and apply relevant skills.
+description: Select Pragma skills at session start, after compaction, or on task assignment.
 ---
 
 # Using Pragma
 
-Apply relevant skills automatically, selecting them by description. Read explicitly requested and selected skills before the work they govern; reuse full bodies in context. Inspect uncertain candidates when their guidance could materially affect the work, including subtasks.
+User and project instructions take precedence over Pragma.
 
-Resolve material requirements or diagnose failures before implementation; scale the process to uncertainty and risk.
+- Automatically select skills by name and description as work evolves. If unsure, read any skill that could materially affect a task or subtask.
+- Read and apply requested and selected skills before the work they govern.
+- After compaction, recover the goal, decisions, and progress.
+- Reuse full instructions in context. Reload relevant guidance if missing or summarized.
+- **Read and apply [ponytail](../ponytail/SKILL.md) in full** for all code-related work, including design, debugging, and review.
+- Resolve material ambiguities before implementation.
+- Diagnose failures before proposing fixes.
+- Scale planning, verification, and review to risk and uncertainty.
+- Give coding subagents relevant context and exact skill paths. Require them to apply Ponytail and other relevant guidance.
+- After implementation, apply [reviewing-code](../reviewing-code/SKILL.md) to the whole change.
 
-After compaction, recover task state and progress; reload missing relevant guidance before continuing.
+Read relevant references directly.
 
-Read relevant references directly:
-
-- [Planning](../design-grill/references/planning.md): nontrivial implementation plans.
-- [Workspace isolation](../delegating/references/isolation.md): requested isolation, worktrees, or concurrent/conflicting work, including solo work.
-- [Observability](../reviewing-code/references/observability.md): consequential instrumentation, logs, metrics, dashboards, or alerts.
-
-For all code-related work, including debugging, reviews, and design decisions, **read and apply [ponytail](../ponytail/SKILL.md)**; keep its full rules active, rather than a summary.
-
-After implementation, read and apply [reviewing-code](../reviewing-code/SKILL.md) for proportionate whole-change assessment.
-
-For coding delegation, pass exact skill paths and relevant context; require agents to apply Ponytail and relevant task guidance.
+- [Planning](../design-grill/references/planning.md) — nontrivial implementation plans.
+- [Workspace isolation](../delegating/references/isolation.md) — worktrees, requested isolation, or conflicting work, including solo tasks.
+- [Observability](../reviewing-code/references/observability.md) — consequential instrumentation, logs, metrics, dashboards, or alerts.

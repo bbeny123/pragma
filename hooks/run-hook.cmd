@@ -24,9 +24,10 @@ REM Keep this outside a block so ERRORLEVEL reflects the child's exit code.
 exit /b %ERRORLEVEL%
 CMDBLOCK
 
-# Use shell builtins and the running Bash path to tolerate an empty PATH.
 case "$0" in
-  */*|*\\*) SCRIPT_DIR="$(cd "${0%[/\\]*}" && pwd)" ;;
-  *) SCRIPT_DIR="$(pwd)" ;;
+  */*|*\\*) SCRIPT_DIR="${0%[/\\]*}" ;;
+  *) SCRIPT_DIR=. ;;
 esac
-exec "${BASH:-bash}" "${SCRIPT_DIR}/session-start"
+# Use a known Bash path even when the startup environment has an empty PATH.
+if [ -z "${BASH:-}" ] && [ -x /bin/bash ]; then BASH=/bin/bash; fi
+exec "${BASH:-bash}" "$SCRIPT_DIR/session-start"

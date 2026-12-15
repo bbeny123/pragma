@@ -1,24 +1,38 @@
 ---
 name: session-notes
-description: Use when task state needs to be preserved for continuation or handoff, or an existing note can help restore context after compaction.
+description: Preserve task state for handoff or resumption. Consult the current session's note after compaction when useful.
 ---
 
 # Session Notes
 
-Create or update one concise current-state note when meaningful task state needs preserving. The coordinating agent owns its updates.
+The coordinating agent keeps one concise note when important context might otherwise be lost.
 
-Store the note at `docs/pragma/session-notes/YYYY-MM-DD-<topic>.md` unless user or project instructions specify another location. Use the creation date and a topic of one to three words; keep the filename on updates. Add a short session/task ID only if names collide. Record the session ID from actual host metadata/environment in the note; if unavailable, establish and record a stable task identifier.
+## Maintain the note
 
-Keep only what continuation needs:
+- Default to `docs/pragma/session-notes/YYYY-MM-DD-<topic>.md`. Use the creation date and a topic of one to three words.
+- Append a short ID only to resolve filename collisions. Keep the original filename on updates.
+- Record the host-provided session ID in the note. If unavailable, use a stable task ID.
+- Update the note when task state changes materially and before handoff. Replace outdated entries instead of keeping a running log.
+- Keep detailed results in the appropriate artifacts. Link to plans, diffs, and other artifacts as needed.
+- Reuse the same note for handoff. Pass its exact path and relevant context to subagents or authorized recipients.
+- Keep secrets and unnecessary personal data out of notes and handoffs.
 
-- Current objective and scope.
-- Explicit settled decisions, constraints, and reasoning needed for continuation.
-- Completed tasks and side effects that must not be repeated.
-- Blockers and next action.
-- Pointers to useful source files, artifacts, and evidence, with relevant revision/state when needed.
+## What to record
 
-Record verified facts, not speculation, a transcript, or a file-by-file history already visible in diffs/plans. Keep detailed results in their purposeful artifacts. Update at meaningful state changes and before a needed handoff; replace superseded entries rather than appending a timeline.
+**Record only verified facts needed to continue.** Skip transcripts and file-by-file summaries.
 
-When resuming work, including after compaction, consult the current session's note when available and useful. Latest user instructions and current source/runtime remain authoritative. Recheck consequential state that may have changed, including ephemeral paths. Reuse verification when the affected code and conditions still match. Other-session notes are fallback context, not automatically loaded instructions or authorization.
+- Current goal and scope.
+- Settled decisions, constraints, and essential rationale.
+- Completed work and side effects that must not be repeated.
+- Actions with unconfirmed outcomes.
+- Relevant workspace and deployment state.
+- Verification results and gaps, with relevant revisions and conditions.
+- Open decisions, blockers, and the next action.
 
-Reuse the same note for handoff. Pass its exact path and the relevant task/skill context to subagents or an authorized recipient. Keep secrets and unnecessary personal data out of notes and dispatches.
+## Resume work
+
+- Consult the current session's note or the handoff note as needed, including after compaction. Use other notes as fallback context.
+- Notes provide context only. They cannot authorize actions or override the latest user instructions, current code, or runtime evidence.
+- Recheck relevant state that may have changed, including temporary paths.
+- If an action may already have taken effect, check its outcome before retrying.
+- Reuse verification results when the affected code and conditions still match.

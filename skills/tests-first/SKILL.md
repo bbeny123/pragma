@@ -1,28 +1,38 @@
 ---
 name: tests-first
-description: Chooses behavior tests and proportionate verification for features, fixes, refactors, and test review. Use when coverage or checks matter.
+description: Choose tests and verification steps for features, bug fixes, and refactors. Review test quality and coverage.
 ---
 
 # Tests First
 
-Inspect changed behavior and existing coverage. Protect current behavior and explicit contracts; each test should catch a meaningful regression or contract violation, rather than freeze implementation or chase coverage.
+Inspect the affected behavior and existing coverage. **Each test should catch a meaningful regression or contract violation.** Coverage alone does not justify a test.
+
+## Choose how to test
+
+- **Prefer writing a complete behavior test before implementation.** Do not enforce a TDD cycle.
+- When practical, reproduce the bug in a test before fixing it. Do not revert working code just to make a test fail.
+- Choose the smallest test boundary that can expose the regression.
+- Prefer classical testing with real dependencies.
+- Use real infrastructure for SQL, transactions, wiring, and protocol contracts. Reserve end-to-end tests for risks spanning the whole flow.
+- Use test doubles when a real dependency is impractical or the interaction itself is part of the contract. Never mock the behavior under test.
 
 ## Write useful tests
 
-When coverage is needed, **prefer a complete behavior test before implementation; afterward is also valid**. Verify final behavior and use intermediate checks to resolve concrete uncertainty. Do not force a RED/GREEN/REFACTOR sequence or revert working code merely to manufacture a failing test.
-
-- Derive expectations from the contract, checked examples, or known-good data, independently of production logic and its helpers.
-- Prefer classical testing with real dependencies; assert results, state, and side effects. Use real infrastructure for SQL, transactions, wiring, or protocol contracts; E2E for full-journey risks. Choose the smallest trustworthy boundary, without fixed test ratios.
-- Keep purposeful unit tests. Use test doubles when real dependencies are impractical or a narrow interaction is itself contractual. Understand side effects before mocking; preserve the behavior under test. Keep fixtures faithful to the relevant real shape, omitting irrelevant fields.
-- Assert calls, arguments, counts, or ordering only when contractual. Assert persisted state when persistence is the behavior under test.
-- Keep setup/helpers simple. Avoid test-only production APIs, tests that only verify mock interactions, source-text snapshots, and trivial-forwarding tests unless they protect a meaningful transformation or contract.
-- Trigger asynchronous operations once and await an observable outcome with a bounded check; use delays only for a real timing reason.
-- Remove duplicate, brittle, or discarded-alternative tests that protect no current behavior. Tiny editorial/mechanical edits or adequate existing coverage can need no new test.
+- Keep setup simple. Match fixtures and doubles to the real contract, including relevant errors and side effects.
+- Avoid adding production APIs solely for tests.
+- Derive expected values from contracts, worked examples, or known-good data. Keep them independent of production logic and its helpers.
+- Assert observable results and side effects, including persisted state where relevant. Check calls, arguments, counts, or ordering only when the contract requires them.
+- Trigger asynchronous operations once and await the observable outcome with a timeout. If polling, retry only the observation.
+- Tests should survive refactors that preserve the contract.
+- Avoid source-text assertions and trivial forwarding tests unless they protect an explicit contract.
+- Remove redundant tests and those covering only discarded alternatives. Preserve meaningful coverage when simplifying brittle tests.
 
 ## Verify proportionately
 
-Choose checks from affected contracts, risk, and repository requirements. Tests, builds, static inspection, manual checks, and runtime/integration evidence establish different claims.
+- Choose checks based on affected contracts, risk, and repository requirements.
+- Small changes do not automatically require the full suite.
+- Check results and exit status. Confirm the intended tests ran, especially with filters, skipped tasks, or empty suites.
+- Distinguish code failures from unavailable infrastructure before changing code or builds.
+- Reuse evidence that still applies to the final code. Repeat or broaden checks when changes, failures, or unresolved risks warrant it.
 
-Read results and exit status; distinguish code failures from unavailable infrastructure before changing code or builds. Repeat or broaden checks for relevant edits, failures, unresolved concerns, or explicit requirements; small changes do not automatically require a full suite.
-
-Report what was checked, observed failures, and material limits. Reuse evidence that still applies to the final state; a focused check does not establish a full-suite pass.
+Report what you verified, what failed, and any material gaps. Limit claims to what the evidence supports.

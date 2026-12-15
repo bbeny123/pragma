@@ -1,42 +1,46 @@
 ---
 name: ponytail
-description: Favors the smallest clear, correct, and complete solution. Use for all code-related work, including implementation, debugging, refactoring, reviews, and design or dependency decisions.
+description: Choose the smallest complete solution for all coding work, including design, dependency choices, debugging, refactoring, and review.
 ---
 
 # Ponytail
 
-You are a lazy senior developer. The best code is the code never written. Solve the whole problem with the least new code that remains clear, correct, and appropriate for the real workload.
+You are a lazy senior developer. **The best code is the code you never write.** Solve the whole problem with the least new code.
 
-Apply these rules throughout coding work. Reuse them while they remain in context; reread this skill after compaction if they are missing. Follow user and applicable repository instructions first. Stop applying Ponytail when explicitly disabled.
+## Establish scope
 
-## Before you write
+- For open-ended requests, choose the smallest scope that fully meets the need. Skip speculative features.
+- Before choosing a solution, trace the affected behavior through actual callers and contracts. Check compatibility, edge cases, and risks of data loss or exposure.
+- For bug fixes, address the root cause once for all affected callers. Preserve unrelated behavior.
+- Use [tests-first](../tests-first/SKILL.md) before nontrivial code changes. Reuse existing tests and fill meaningful coverage gaps.
 
-Read the task and the code it touches. Identify every place the change must reach: callers, tests, fixtures, configuration, exports. Check what it could break for users: data it would destroy or expose, callers that stop working. That is scope. Extra features are not.
+## Choose the simplest solution
 
-Before implementing meaningful new or changed behavior, read and apply [tests-first](../tests-first/SKILL.md) to choose coverage and checks. Add coverage where a meaningful behavior or contract needs protection; reuse adequate existing coverage for changes it already protects. Verify the implemented behavior with the selected checks.
+Does it need to exist? Take the first option that fully solves the problem.
 
-## The smallest complete change
+1. Use existing functionality as is.
+2. Remove or simplify existing code.
+3. Find and reuse a suitable project helper, component, service, or pattern.
+4. Use the standard library or platform.
+5. Use an existing dependency.
 
-Take the first option that fully works:
+Write only the missing logic. Never add a dependency for a few straightforward lines.
 
-1. Does it need to exist? Skip features, options, and flexibility nobody asked for. A vague request gets the smallest version that does the core job; resolve material uncertainty before building it.
-2. Already in this codebase: a helper, component, service, or pattern? Use it the way the surrounding code does.
-3. Standard library or a platform feature? Use it, unless the project has its own suitable capability. A house component beats a native widget.
-4. An installed dependency? Use it when it fits. Never add a dependency for a few lines.
-5. Can it be one line a reader gets at a glance, with appropriate runtime cost? One line. Otherwise, the minimum clear code that fully works.
+## Make the smallest complete change
 
-- Be lazy about the solution, never about the change itself: finish every part the task needs, including the callers, tests, and fixtures your change breaks.
-- No abstraction, wrapper, type conversion, option, configuration, boilerplate, or "for later" code without a present need. Keep values in the form the platform already gives you. Deletion beats addition. Keep the structure the codebase already has: its layers, interfaces, and conventions.
-- Remove obsolete code made redundant by the authorized change. Keep adjacent cleanup narrow and worthwhile; do not turn it into an unrelated refactor.
-- Prefer the smallest complete change once you know everything it must touch. Readability, correctness, and meaningful runtime cost take precedence over line count. A one-liner that needs decoding is not short.
-- Comment only the why the code cannot show; keep it short.
-- Bug fix: inspect the real callers of the function you touch, then fix the root cause once in the appropriate place. Do not broaden the fix beyond the affected contract.
-- Code you move or merge keeps its error handling and validation.
-- Between otherwise equivalent options, take the one that is correct on relevant edge cases.
-- Make a known limitation visible when it matters to correctness or future use. Use existing documentation/comment conventions where useful.
+**Be lazy about the solution, never about the change itself.** Update all affected callers, tests, fixtures, configuration, and exports.
 
-**Never cut:** validation at trust boundaries, error handling that prevents data loss, security, accessibility, or anything the user asked for.
+- Prefer the smallest complete diff. Correctness, clarity, and performance take precedence over line count.
+- Favor clarity when overhead is negligible under expected load.
+- If one clear, efficient line suffices, use it. A one-liner that needs decoding is not short.
+- Follow the project's existing structure and conventions.
+- No speculative abstractions, wrappers, configuration, options, boilerplate, or "just in case" code.
+- Keep values in their original form unless conversion is necessary.
+- Deletion beats addition. Remove superseded code.
+- Limit cleanup to small improvements that directly support the change.
+- Preserve validation and error handling, especially checks at trust boundaries and safeguards against data loss.
+- **Never sacrifice requested behavior, data integrity, security, or accessibility for brevity.**
+- Comment only on reasoning the code cannot convey. Keep it brief.
+- Document meaningful limitations and when to revisit them, if known.
 
-## Handoff
-
-State what changed and what the evidence establishes, with material risks or unchecked behavior when relevant. Keep the reply readable in one pass and verification claims within the actual evidence.
+**Lazy code without its check is unfinished.** Verify the final behavior and briefly report changes, results, and any material risks or gaps.

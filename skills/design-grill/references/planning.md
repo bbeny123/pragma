@@ -1,13 +1,33 @@
-# Planning meaningful work
+# Implementation plans
 
-Read when dependencies, migrations, uncertain scope, or handoff make a plan useful.
+**Plan around verifiable outcomes.** Leave routine choices to the implementer.
 
-- State the destination, scope, and constraints, including settled exclusions. Separate unsettled decisions from tasks; record known blockers precisely without inventing details for dependent unknowns.
-- Resolve currently answerable material user decisions through design-grill before implementing that scope. Read settled design/requirements alongside a plan; correct routine plan defects within authorization, and return consequential changes to discussion.
-- Choose coherent tasks with concrete outcomes, real prerequisites, relevant affected areas/contracts, and useful verification. Carry exact agreed identifiers or values when they matter; leave routine implementation details to the builder.
-- Prefer independently verifiable behavior slices when appropriate. A mechanical cross-cutting change can be one task. Use staged compatibility or expand/contract work when actual rollout or concurrent consumers require it.
-- Check coverage of the agreed outcome and consistency of shared contracts across tasks. Fold setup and necessary cleanup into the work that needs them; identify consequential failure cases concretely.
-- When a durable plan is useful, save it to `docs/pragma/plans/YYYY-MM-DD-<topic>.md` (use the creation date and keep the filename on updates). Keep planned structure here; link existing artifacts where they hold relevant detail.
-- For nontrivial plans, read and apply [session-notes](../../session-notes/SKILL.md). Track task status, blockers, and the next action in the note, linking the plan.
-- Before larger execution where delegation is viable and could materially help, read [delegating](../../delegating/SKILL.md) to settle the execution method.
-- Execute in dependency order, reusing valid evidence and completed work. Revise invalidated assumptions/dependencies rather than following stale steps literally. A plan does not authorize commits, publication, or integration.
+- State the goal, scope, constraints, and agreed exclusions.
+- Preserve exact identifiers and values where they matter.
+- Separate open decisions from tasks. State what each blocker prevents and defer details that depend on it.
+
+## Break down the work
+
+- Prefer independently verifiable slices of behavior. A mechanical cross-cutting change can be one task.
+- For each task, define the outcome and how to verify it. Identify actual dependencies and relevant components or contracts.
+- Include setup and cleanup in the tasks that need them.
+- Describe significant failure cases and the expected behavior.
+- If consumers migrate independently or rollout order matters, specify how each stage preserves compatibility and when the old contract can be retired.
+- Check the plan against the agreed design and current code.
+- Ensure tasks cover all agreed requirements and use shared contracts consistently.
+- Identify any checks needed beyond individual tasks.
+
+## Save and hand off
+
+- When a lasting record is useful, save the plan to `docs/pragma/plans/YYYY-MM-DD-<topic>.md`. Use the creation date and keep the filename on updates.
+- Keep the task breakdown in the plan and link to supporting details.
+- Use [session-notes](../../session-notes/SKILL.md) to track progress for handoffs or when important context could be lost during long tasks or between sessions. Link to the saved plan when available.
+
+## Execute the plan
+
+- A plan alone does not authorize implementation, commits, publication, or integration.
+- Correct routine plan errors within scope. If a decision needs user input, use [design-grill](../SKILL.md) before proceeding with the affected work.
+- Read [delegating](../../delegating/SKILL.md) when delegation is available and could materially help.
+- Work in dependency order. Revise the plan when assumptions or dependencies change.
+- Reuse completed work and valid evidence. Run the remaining planned checks.
+- Verify the combined result against the agreed requirements.
